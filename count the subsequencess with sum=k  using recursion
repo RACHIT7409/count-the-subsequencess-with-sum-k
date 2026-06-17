@@ -1,0 +1,26 @@
+class Solution {
+  public:
+     void find(vector<int>&arr, int target,int idx,int &count, int sum){
+         
+         if(idx==arr.size()){
+             if(sum==target){
+                 count++;
+                 
+             }
+             return;
+         }
+         
+         
+         find(arr,target,idx+1,count,sum+arr[idx]);
+     
+         find(arr,target,idx+1,count,sum);
+         
+     }
+  
+    int perfectSum(vector<int>& arr, int target) {
+        
+        int count=0;
+        find(arr,target,0,count,0);
+        return count;
+    }
+};
